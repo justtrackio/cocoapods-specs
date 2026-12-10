@@ -1,0 +1,13 @@
+stages:
+  - github-publish
+
+include:
+  - project: 'justtrack/devops/ci-templates'
+    ref: v15.5.1
+    file:
+      - '/GitHub/.gitlab-ci.yml'
+
+publish_to_github:
+  extends: .publish_to_github
+  variables:
+    GITHUB_REPO: "cocoapods-specs"
